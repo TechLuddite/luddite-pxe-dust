@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui as Ui
 
 Ui.Panel {
@@ -154,7 +155,7 @@ Ui.Panel {
             Text {
                 text: "Luddite PXE Dust"
                 textFormat: Text.PlainText
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.pixelSize: Style.font.display
             }
             Text {
@@ -163,7 +164,7 @@ Ui.Panel {
                     ? (root.snapshot.mode === "lan" ? "Serving on your existing LAN" : "Serving on the dedicated network")
                     : "Your network installation station"
                 textFormat: Text.PlainText
-                color: root.serving ? Color.accent : Color.foreground
+                color: root.serving ? Commons.Color.accent : Commons.Color.foreground
                 font.pixelSize: Style.font.body
                 wrapMode: Text.WordWrap
             }
@@ -172,13 +173,13 @@ Ui.Panel {
                 visible: !root.snapshot.installed || root.snapshot.missing.length > 0
                 text: "System setup required. Install dnsmasq, ipxe and the Luddite PXE Dust helper as described in the README."
                 textFormat: Text.PlainText
-                color: Color.foreground
+                color: Commons.Color.foreground
                 wrapMode: Text.WordWrap
             }
             Text {
                 text: root.snapshot.prepared ? "Image: SHA-256 verified and cached" : "Prepare an Omarchy ISO"
                 textFormat: Text.PlainText
-                color: Color.foreground
+                color: Commons.Color.foreground
             }
             Field {
                 id: iso
@@ -232,7 +233,7 @@ Ui.Panel {
                     ? "Keep this interface connected. Your router supplies addresses; Luddite PXE Dust supplies boot information. With a Wi-Fi host, the access point must bridge wired clients to this LAN and allow DHCP/PXE traffic. Temporary firewall rules allow boot traffic from this LAN."
                     : "Connect only installation targets to this adapter or its dedicated switch. Disconnect the adapter in Network settings first."
                 textFormat: Text.PlainText
-                color: Color.foreground
+                color: Commons.Color.foreground
                 wrapMode: Text.WordWrap
                 visible: !root.serving
             }
@@ -255,7 +256,7 @@ Ui.Panel {
                 width: parent.width
                 text: root.message
                 textFormat: Text.PlainText
-                color: Color.foreground
+                color: Commons.Color.foreground
                 wrapMode: Text.WordWrap
                 visible: text !== ""
             }
@@ -263,7 +264,7 @@ Ui.Panel {
                 width: parent.width
                 text: "UEFI x86-64 · interactive installation\nBoot activity: journalctl -u pxe-dust -f"
                 textFormat: Text.PlainText
-                color: Color.foreground
+                color: Commons.Color.foreground
                 opacity: 0.6
                 font.pixelSize: Style.font.caption
             }

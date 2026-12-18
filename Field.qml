@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 Column {
     id: root
@@ -11,14 +12,14 @@ Column {
     Text {
         text: root.label
         textFormat: Text.PlainText
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.pixelSize: Style.font.caption
     }
     Rectangle {
         width: parent.width
         height: 38
         color: "transparent"
-        border.color: input.activeFocus ? Color.accent : Color.foreground
+        border.color: input.activeFocus ? Commons.Color.accent : Commons.Color.foreground
         border.width: 1
         radius: 4
         TextInput {
@@ -26,7 +27,7 @@ Column {
             anchors.fill: parent
             anchors.margins: 9
             maximumLength: root.maximumLength
-            color: Color.foreground
+            color: Commons.Color.foreground
             font.pixelSize: Style.font.body
             clip: true
             selectByMouse: true
@@ -37,7 +38,7 @@ Column {
             text: root.placeholder
             textFormat: Text.PlainText
             visible: input.text.length === 0
-            color: Color.foreground
+            color: Commons.Color.foreground
             opacity: 0.45
             font.pixelSize: Style.font.body
             elide: Text.ElideRight
